@@ -1,6 +1,6 @@
 /* Generated at build time. Offline cache for Thought Tree. */
-const CACHE = 'thought-tree-2da1977fc3b1'
-const FILES = ["./","./assets/embed.worker-CUneVrv8.js","./assets/index-BB1PnUb1.js","./assets/index-CFzzPOYl.css","./assets/supabase-backend-CXoo3_Yz.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./models/Xenova/gte-small/config.json","./models/Xenova/gte-small/onnx/model_quantized.onnx","./models/Xenova/gte-small/special_tokens_map.json","./models/Xenova/gte-small/tokenizer.json","./models/Xenova/gte-small/tokenizer_config.json","./ort/ort-wasm-simd-threaded.asyncify.mjs","./ort/ort-wasm-simd-threaded.asyncify.wasm"]
+const CACHE = 'thought-tree-532add0fa1c5'
+const FILES = ["./","./assets/embed.worker-CUneVrv8.js","./assets/index-B-nPxle0.js","./assets/index-BOrGV1wd.css","./assets/supabase-backend-CXoo3_Yz.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./models/Xenova/gte-small/config.json","./models/Xenova/gte-small/onnx/model_quantized.onnx","./models/Xenova/gte-small/special_tokens_map.json","./models/Xenova/gte-small/tokenizer.json","./models/Xenova/gte-small/tokenizer_config.json","./ort/ort-wasm-simd-threaded.asyncify.mjs","./ort/ort-wasm-simd-threaded.asyncify.wasm"]
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new URL(f, self.registration.scope).href))))
   self.skipWaiting()
