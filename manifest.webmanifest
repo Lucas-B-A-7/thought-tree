@@ -1,7 +1,7 @@
 {
-  "name": "SecondBrain V2",
-  "short_name": "SB V2",
-  "description": "A web of thoughts: connect them, and name the clusters that form.",
+  "name": "SecondBrain Links",
+  "short_name": "SB Links",
+  "description": "A web of thoughts: connections and subnodes, no clusters.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,12 +1,12 @@
-/* Generated at build time. Offline cache for Thought Tree. */
-const CACHE = 'thought-tree-adef1954566d'
-const FILES = ["./","./assets/atkinson-hyperlegible-next-latin-400-normal-DPp7N0cD.woff","./assets/atkinson-hyperlegible-next-latin-400-normal-FfmJh7DR.woff2","./assets/atkinson-hyperlegible-next-latin-500-normal-B0CYqHl3.woff","./assets/atkinson-hyperlegible-next-latin-500-normal-gHP6TDRs.woff2","./assets/atkinson-hyperlegible-next-latin-600-normal-BBuhw47K.woff2","./assets/atkinson-hyperlegible-next-latin-600-normal-BhgCag5w.woff","./assets/atkinson-hyperlegible-next-latin-700-normal-C2qZD_Q9.woff","./assets/atkinson-hyperlegible-next-latin-700-normal-Dpiyiu63.woff2","./assets/atkinson-hyperlegible-next-latin-ext-400-normal-BalHKn7d.woff2","./assets/atkinson-hyperlegible-next-latin-ext-400-normal-qxMiU51n.woff","./assets/atkinson-hyperlegible-next-latin-ext-500-normal-CUASR3PD.woff2","./assets/atkinson-hyperlegible-next-latin-ext-500-normal-oZS3KxrF.woff","./assets/atkinson-hyperlegible-next-latin-ext-600-normal-BBAQIogt.woff","./assets/atkinson-hyperlegible-next-latin-ext-600-normal-kZZEtAc7.woff2","./assets/atkinson-hyperlegible-next-latin-ext-700-normal-292QVhS1.woff","./assets/atkinson-hyperlegible-next-latin-ext-700-normal-CBw-mJf_.woff2","./assets/embed.worker-CUneVrv8.js","./assets/index-BU9vakdn.css","./assets/index-BYZ-PoGO.js","./assets/supabase-backend-CXoo3_Yz.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./models/Xenova/gte-small/config.json","./models/Xenova/gte-small/onnx/model_quantized.onnx","./models/Xenova/gte-small/special_tokens_map.json","./models/Xenova/gte-small/tokenizer.json","./models/Xenova/gte-small/tokenizer_config.json","./ort/ort-wasm-simd-threaded.asyncify.mjs","./ort/ort-wasm-simd-threaded.asyncify.wasm"]
+/* Generated at build time. Offline cache for SecondBrain Links, which replaced V2 at this address (owner, 2026-12-16): V2's old caches go too. */
+const CACHE = 'sb-links-5e397825ad2a'
+const FILES = ["./","./assets/atkinson-hyperlegible-next-latin-400-normal-DPp7N0cD.woff","./assets/atkinson-hyperlegible-next-latin-400-normal-FfmJh7DR.woff2","./assets/atkinson-hyperlegible-next-latin-500-normal-B0CYqHl3.woff","./assets/atkinson-hyperlegible-next-latin-500-normal-gHP6TDRs.woff2","./assets/atkinson-hyperlegible-next-latin-600-normal-BBuhw47K.woff2","./assets/atkinson-hyperlegible-next-latin-600-normal-BhgCag5w.woff","./assets/atkinson-hyperlegible-next-latin-700-normal-C2qZD_Q9.woff","./assets/atkinson-hyperlegible-next-latin-700-normal-Dpiyiu63.woff2","./assets/atkinson-hyperlegible-next-latin-ext-400-normal-BalHKn7d.woff2","./assets/atkinson-hyperlegible-next-latin-ext-400-normal-qxMiU51n.woff","./assets/atkinson-hyperlegible-next-latin-ext-500-normal-CUASR3PD.woff2","./assets/atkinson-hyperlegible-next-latin-ext-500-normal-oZS3KxrF.woff","./assets/atkinson-hyperlegible-next-latin-ext-600-normal-BBAQIogt.woff","./assets/atkinson-hyperlegible-next-latin-ext-600-normal-kZZEtAc7.woff2","./assets/atkinson-hyperlegible-next-latin-ext-700-normal-292QVhS1.woff","./assets/atkinson-hyperlegible-next-latin-ext-700-normal-CBw-mJf_.woff2","./assets/embed.worker-CUneVrv8.js","./assets/index-B8R9wLLP.js","./assets/index-BzTjD-Ko.css","./assets/supabase-backend-CXoo3_Yz.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./models/Xenova/gte-small/config.json","./models/Xenova/gte-small/onnx/model_quantized.onnx","./models/Xenova/gte-small/special_tokens_map.json","./models/Xenova/gte-small/tokenizer.json","./models/Xenova/gte-small/tokenizer_config.json","./ort/ort-wasm-simd-threaded.asyncify.mjs","./ort/ort-wasm-simd-threaded.asyncify.wasm"]
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new URL(f, self.registration.scope).href))))
   self.skipWaiting()
 })
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('thought-tree-') && k !== CACHE).map((k) => caches.delete(k)))))
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('sb-links-') || k.startsWith('thought-tree-')) && k !== CACHE).map((k) => caches.delete(k)))))
   self.clients.claim()
 })
 self.addEventListener('fetch', (event) => {
@@ -26,7 +26,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil((async () => {
     let entry
     try {
-      const hit = await caches.match(new URL('./ponder-map.json', self.registration.scope).href, { cacheName: 'ponder-map' })
+      const hit = await caches.match(new URL('./ponder-map.json', self.registration.scope).href, { cacheName: 'links-ponder-map' })
       if (hit) entry = (await hit.json())[data.reminderId]
     } catch (e) {}
     const title = entry ? 'Ponder later: ' + entry.title : 'Ponder later'
